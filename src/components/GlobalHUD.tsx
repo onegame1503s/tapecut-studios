@@ -1,92 +1,71 @@
+// src/components/GlobalHUD.tsx
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
-import { useEffect, useState } from "react";
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Calculator, FolderKanban, Search } from "lucide-react";
+import CommandPalette, {
+  openCommandPalette,
+} from "@/components/navigation/CommandPalette";
+import ContextualStickyCTA from "@/components/navigation/ContextualStickyCTA";
 
-export default function GlobalHUD() {
-  const { scrollYProgress } = useScroll();
-  // Heavy spring physics for the global scrollbar
-  const scaleY = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
-
-  const [coords, setCoords] = useState({ x: 0, y: 0 });
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    // Live Coordinate Tracking
-    const handleMouseMove = (e: MouseEvent) => {
-      setCoords({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-
-    // Live System Clock
-    const updateTime = () => {
-      const now = new Date();
-      setTime(now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' SYS.T');
-    };
-    updateTime();
-    const timer = setInterval(updateTime, 1000);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      clearInterval(timer);
-    };
-  }, []);
+export function GlobalHUD() {
+  const pathname = usePathname() || "/";
 
   return (
-    // mix-blend-difference guarantees this UI is always visible regardless of background color
-    <div className="fixed inset-0 z-[100] pointer-events-none overflow-hidden mix-blend-difference font-mono text-[10px] uppercase tracking-[0.2em] text-white">
+    <>
+      <CommandPalette />
+      <ContextualStickyCTA />
 
-      {/* 
-        ====================================================
-        THE 4 CORNER TARGETING BRACKETS 
-        ====================================================
-      */}
-      <div className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-white/50" />
-      <div className="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-white/50" />
-      <div className="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-white/50" />
-      <div className="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-white/50" />
-
-      {/* Top Left: Pulsing System Status */}
-      <div className="absolute top-6 left-8 flex flex-col gap-1">
-        <motion.div
-          animate={{ opacity: [1, 0.3, 1] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="flex items-center gap-2"
+      {/* Mobile Bottom Thumb-Zone Navigation Dock (Swiss Editorial Light) */}
+      <nav
+        aria-label="Mobile quick dock"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-[#e4e1da] grid grid-cols-4 shadow-[0_-8px_24px_rgba(17,17,19,0.08)]"
+      >
+        <Link
+          href="/work"
+          className={`py-2.5 flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors border-r border-[#e4e1da] ${
+            pathname.startsWith("/work")
+              ? "text-[#111113] font-semibold"
+              : "text-[#52525b]"
+          }`}
         >
-          <div className="w-1.5 h-1.5 bg-white rounded-full" />
-          <span>TAPECUT.SYS_ONLINE</span>
-        </motion.div>
-      </div>
+          <FolderKanban className="w-4 h-4 text-[#c81e1e]" />
+          <span>Work</span>
+        </Link>
 
-      {/* Top Right: Live Server Time */}
-      <div className="absolute top-6 right-8 opacity-50">
-        <span>{time}</span>
-      </div>
+        <Link
+          href="/estimator"
+          className={`py-2.5 flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors border-r border-[#e4e1da] ${
+            pathname.startsWith("/estimator")
+              ? "text-[#111113] font-semibold"
+              : "text-[#52525b]"
+          }`}
+        >
+          <Calculator className="w-4 h-4 text-[#c81e1e]" />
+          <span>Estimator</span>
+        </Link>
 
-      {/* Bottom Left: Live Mouse Telemetry */}
-      <div className="absolute bottom-6 left-8 flex flex-col gap-1 opacity-50">
-        <span>POS_X: {coords.x.toString().padStart(4, '0')}</span>
-        <span>POS_Y: {coords.y.toString().padStart(4, '0')}</span>
-      </div>
+        <button
+          type="button"
+          onClick={openCommandPalette}
+          className="py-2.5 flex flex-col items-center justify-center gap-1 text-[10px] font-medium text-[#52525b] border-r border-[#e4e1da]"
+        >
+          <Search className="w-4 h-4 text-[#111113]" />
+          <span>Search</span>
+        </button>
 
-      {/* Bottom Right: Scroll Data Label */}
-      <div className="absolute bottom-6 right-8 flex flex-col items-end opacity-50">
-        <span>DATA_STREAM</span>
-        <span>ENGAGED</span>
-      </div>
-
-      {/* 
-        ====================================================
-        THE KINETIC SCROLL TRACK (Right Edge)
-        ====================================================
-      */}
-      <div className="absolute top-0 right-0 w-[2px] h-full bg-white/10 origin-top">
-        <motion.div
-          style={{ scaleY }}
-          className="w-full h-full bg-white origin-top shadow-[0_0_10px_2px_rgba(255,255,255,0.5)]"
-        />
-      </div>
-
-    </div>
+        <Link
+          href="/contact"
+          className="py-2.5 bg-[#111113] active:bg-[#c81e1e] flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-white transition-colors"
+        >
+          <ArrowRight className="w-4 h-4" />
+          <span>Start</span>
+        </Link>
+      </nav>
+    </>
   );
 }
+
+export default GlobalHUD;

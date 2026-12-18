@@ -1,45 +1,68 @@
+/* src/app/globals.css */
 @import "tailwindcss";
 
 @theme {
-  /* Our Premium Dark Mode Palette */
-  --color-background: #050505;
-  --color-foreground: #F5F5F5;
-  --color-charcoal: #111111;
-  --color-metallic: #A8A8A8;
-  --color-accent: #FFFFFF;
-  
-  /* Typography */
+  --color-background: #f5f3ee;
+  --color-surface: #ffffff;
+  --color-stone: #ebe7df;
+  --color-hairline: #dfd9ce;
+  --color-foreground: #141312;
+  --color-muted: #52504c;
+  --color-subtle: #78746d;
+  --color-obsidian: #121110;
+  --color-crimson: #c81e1e;
+  --color-crimson-bright: #dc2626;
+  --color-crimson-deep: #991b1b;
+
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Base layer overrides */
 @layer base {
+  html {
+    background-color: #f5f3ee;
+    color: #141312;
+    scrollbar-width: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    cursor: none; /* Eradicating default cursor */
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: #000000;
-  }
-
-  a, button, [role="button"], input, textarea, select, .interactive {
-    cursor: none;
+    background-color: #c81e1e;
+    color: #ffffff;
   }
 }
 
-/* Eradicate default scrollbars for the native Awwwards feel */
 ::-webkit-scrollbar {
   width: 0px;
+  height: 0px;
   background: transparent;
 }
 
-html {
+.tc-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.tc-no-scrollbar {
+  -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.tc-editorial-wash {
+  background:
+    radial-gradient(60% 55% at 78% 26%, rgba(200, 30, 30, 0.07), transparent 68%),
+    radial-gradient(50% 50% at 15% 75%, rgba(20, 19, 18, 0.04), transparent 70%);
 }
