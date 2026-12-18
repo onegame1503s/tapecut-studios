@@ -16,10 +16,10 @@ import { AGENCY_CONTACT } from "@/lib/siteNavigation";
 
 const CLASSIFICATIONS: ("All" | ProjectClassification)[] = [
   "All",
-  "Production Deployment",
-  "Interactive Architecture",
-  "R&D Prototype",
+  "Live Production",
+  "Interactive Demo",
 ];
+
 
 export default function WorkArchivePage() {
   const [selectedClass, setSelectedClass] = useState<
