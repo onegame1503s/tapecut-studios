@@ -49,19 +49,90 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://tapecut.info"),
   title: {
-    default: "Tapecut Studios | Flagship Web Engineering & Digital Architecture",
+    default:
+      "Tapecut Studios | Web Development Agency in Delhi & Custom Next.js Builds",
     template: "%s | Tapecut Studios",
   },
   description:
-    "New Delhi-based web engineering and digital product studio building high-converting Next.js platforms, luxury brand flagships, AI workflows, and custom full-stack systems for global teams.",
+    "Tapecut Studios is a Delhi-based web development agency building custom mobile-first Next.js websites, booking engines, hospitality & clinic portals, and web apps.",
+  keywords: [
+    "Tapecut Studios",
+    "Tapecut",
+    "web development agency in Delhi",
+    "website development Delhi",
+    "web developers Delhi NCR",
+    "Next.js agency India",
+    "custom web applications",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Tapecut Studios | Flagship Web Engineering & Digital Architecture",
+    title:
+      "Tapecut Studios | Web Development Agency in Delhi & Custom Next.js Builds",
     description:
-      "Senior engineers and designers architecting custom web platforms, luxury hospitality systems, and AI-powered products.",
+      "Custom mobile-first Next.js websites, booking engines, dental & hotel platforms, and production web apps engineered in Delhi.",
     url: "https://tapecut.info",
     siteName: "Tapecut Studios",
+    locale: "en_IN",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tapecut Studios | Web Development Agency in Delhi",
+    description:
+      "Custom Next.js websites, portals, and SEO/GEO/AEO architecture from Delhi NCR.",
+  },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://tapecut.info/#organization",
+      name: "Tapecut Studios",
+      alternateName: ["Tapecut", "Tapecut.info"],
+      url: "https://tapecut.info",
+      email: "workplace4568@gmail.com",
+      telephone: "+91-79831-15325",
+      sameAs: ["https://tapecut.online", "https://lakshyapgonlyforboys.co.in"],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://tapecut.info/#localbusiness",
+      name: "Tapecut Studios",
+      url: "https://tapecut.info",
+      telephone: "+91-79831-15325",
+      email: "workplace4568@gmail.com",
+      priceRange: "₹35,000 - ₹1,20,000",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "New Delhi",
+        addressRegion: "Delhi",
+        addressCountry: "IN",
+      },
+      areaServed: [
+        "New Delhi",
+        "Delhi NCR",
+        "Faridabad",
+        "Gurugram",
+        "Noida",
+        "India",
+      ],
+      parentOrganization: { "@id": "https://tapecut.info/#organization" },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -75,11 +146,17 @@ export default function RootLayout({
       className={`${inter.variable} ${spaceGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-[#f5f3ee] text-[#141312] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
+        />
         <SmoothScroll>
           <Preloader />
           <CustomCursor />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <div className="flex-1">{children}</div>
           <Footer />
           <GlobalHUD />
         </SmoothScroll>
